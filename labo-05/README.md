@@ -57,6 +57,6 @@ De foto's nemen opnieuw hu oorspronkelijke verhoudingen aan. Daardoor krijgen ze
 
 Welke route koos je? Bij de AI-route: prompt en onbewerkte output staan in `site/review/`, en dit corrigeerde ik (met verwijzing naar de sectie of het foutnummer):
 
-1. 
-2. 
-3. 
+1. Afbeeldingspaden: de Ai verwees naar de map images, terwijl mijn afbeeldingen in de map afbeeldingen staan. Ik heb de bestandspaden aangepast zodat beide afbeeldingen correct worden weergegeven.
+2. Boxmodel: Ik heb Box-sizing: border-box en margin: 0 toegevoegd om problemen met de breedte en de ongewenste rand rondom de pagina op te lossen.
+3. CSS Grid: de AI gebruikte drie vaste kolomen, waardoor de derde kaart op kleinere schermen buiten het venster viel. Ik heb dit aangepast met (auto-fit, minmax(100%, 16rem), 1fr), zodat het aantal kolommen zich automatisch aanpast aan de beschikbare ruimte.

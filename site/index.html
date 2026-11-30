@@ -1,41 +1,57 @@
 <!doctype html>
-<html lang ="nl">
-    <head>
-        <meta charset ="utf-8">
-        <meta name="viewport" content ="width=device-width, initial-scale=1">
-        <title> Mijn eertse pagina</title>
-        <link rel="stylesheet" href="css/reset.css">
-        <link rel="stylesheet" href="css/stijl.css">
-    </head>
-    <body>
-        <header>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mijn eerste pagina</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+    <header>
         <h1>Index</h1>
         <nav>
             <ul>
                 <li><a href="hobby.html">Mijn hobby's</a></li>
                 <li><a href="boodschappen.html">Boodschappenlijst</a></li>
+                <li><a href="#webtechnology">Web Technology</a></li>
             </ul>
         </nav>
     </header>
+
     <main>
         <h2>Welkom bij Web Technology!</h2>
         <p>Dit is mijn eerste pagina</p>
-        <section class="kaart">
-            <h3>Mijn hobby's</h3>
-            <p>Ontdek wat ik graag doe in mijn vrije tijd.</p>
-        </section>
-        <section class="kaart">
-            <h3>Boodschappenlijst</h3>
-            <p> Bekijk mijn boodschappenlijst.</p>
-        </section>
-        <section class="kaart">
-            <h3> Web technology</h3>
-            <p> Ontdek wat ik leer over HTML en CSS.</p>
-        </section>
+
+        <div class="kaarten">
+            <section class="kaart">
+                <span class="badge">Nieuw</span>
+                <img src="afbeeldingen/Hobby.jpeg" alt="Mijn hobby's">
+                <div class="kaarttekst">
+                    <h3>Mijn hobby's</h3>
+                    <p>Ontdek wat ik graag doe in mijn vrije tijd.</p>
+                </div>
+            </section>
+
+            <section class="kaart">
+                <img src="afbeeldingen/boodschappen.jpeg" alt="Boodschappen">
+                <div class="kaarttekst">
+                    <h3>Boodschappenlijst</h3>
+                    <p>Bekijk mijn boodschappenlijst.</p>
+                </div>
+            </section>
+
+            <section class="kaart" id="webtechnology">
+                <div class="kaarttekst">
+                    <h3>Web Technology</h3>
+                    <p>Ontdek wat ik leer over HTML en CSS.</p>
+                </div>
+            </section>
+        </div>
     </main>
-        
-        <footer>
-            <p>Firdaous Abzik</p>
-        </footer>
-    </body>
+
+    <footer>
+        <p>Firdaous Abzik</p>
+    </footer>
+</body>
 </html>

@@ -1,12 +1,26 @@
-:root{
-    --achtergrond:#f5f5f5;
+
+:root {
+    --achtergrond: #f5f5f5;
     --tekst: #333333;
     --hoofdkleur: #2c3e50;
     --accent: #f1c40f;
     --lettertype: Arial, sans-serif;
     --basismaat: 1rem;
     --ruimte: 1.5rem;
+    --kaart: #ffffff;
+    --headerhoogte: 7rem;
 }
+
+html {
+    scroll-padding-top: var(--headerhoogte);
+    box-sizing: border-box;
+}
+*, *::before, *::after{
+    box-sizing: inherit;
+}
+
+/* Geen zijbalk omdat de website weinig inhoud heeft.
+   Een eenvoudige structuur houdt de pagina overzichtelijk. */
 
 body {
     background-color: var(--achtergrond);
@@ -14,48 +28,61 @@ body {
     font-family: var(--lettertype);
     font-size: var(--basismaat);
     line-height: 1.6;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    min-height: 100vh;
+    margin: 0;
 }
+
 header {
+    grid-area: header;
     background-color: var(--hoofdkleur);
     color: white;
     padding: 1.25rem;
     text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 2;
 }
 
-header h1{
+header h1 {
     margin: 0;
 }
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--ruimte);
+    list-style: none;
+    padding: 0;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 0.9375rem;
     font-weight: bold;
 }
 
 nav a:hover,
 nav a:focus {
-    color: #f1c40f;
+    color: var(--accent);
     text-decoration: underline;
 }
+
 main {
-    color: var(--tekst);
-    font-family: var(--lettertype);
+    grid-area: main;
     max-width: 60rem;
+    width: 100%;
     margin: 0 auto;
-    padding: zero;
+    padding: var(--ruimte);
 }
-footer {
-    background-color: var(--hoofdkleur);
-    color: white;
-    text-align: center;
-}
-footer a {
-    color: var(--accent);
-}
-nav ul {
-    list-style: none;
-    padding: 0;
-}
+
 main a {
     color: var(--hoofdkleur);
 }
@@ -64,12 +91,64 @@ main a:hover,
 main a:focus {
     color: #b45309;
 }
+
+.kaarten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--ruimte);
+    margin-top: var(--ruimte);
+}
+
 .kaart {
-    background-color: white;
+    background-color: var(--kaart);
     padding: 2rem;
     border-radius: 0.75rem;
     box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
-.kaart + .kaart{
-    margin-top: var(--ruimte);
+
+.kaart img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.kaart:has(img) {
+    padding: 0;
+}
+
+.kaart:has(img) .kaarttekst {
+    padding: 2rem;
+}
+
+.kaart:not(:has(img)) {
+    border-top: 0.5rem solid var(--accent);
+}
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: var(--accent);
+    color: var(--tekst);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+footer {
+    grid-area: footer;
+    background-color: var(--hoofdkleur);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+footer a {
+    color: var(--accent);
 }
