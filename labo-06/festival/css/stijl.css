@@ -2,9 +2,113 @@
 
 /* === tokens === */
 :root {
-
+    --papier: #fff8ee;
+    --inkt: #1a1a1a;
+    --gedempt: #6b6b6b;
+    --accent: #d6341c;
+    --wit: #ffffff;
+    --lijn: #e3d9c8;
 }
-
-/* === base: narrow screens first === */
-
-/* === media queries: below the base rules === */
+body{
+    background-color: var(--papier);
+    color: var(--inkt);
+    font-family: Verdana, sans-serif;
+    line-height: 1.6;
+}
+h1, h2{
+    font-family: Georgia, serif;
+}
+header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+}
+.logo{
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    color: var(--accent);
+    text-decoration: none;
+}
+nav{
+    width: 100%;
+}
+nav ul{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+}
+nav a{
+    display: block;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--accent);
+    border-radius: 2rem;
+    font-weight: bold;
+    color: var(--accent);
+    text-decoration: none;
+    text-align: center;
+}
+nav a.actief{
+    background-color: var(--accent);
+    color: var(--wit);
+}
+nav a:hover,
+nav a:focus{
+    background-color: var(--wit);
+    color: var(--inkt);
+}
+.held{
+    background-color: var(--accent);
+    color: var(--wit);
+    padding: clamp(2rem, 8vw, 6rem) clamp(1rem, 5vw, 4rem);
+}
+.held h1{
+    font-size: clamp(2rem, 5vw + 1rem, 4rem);
+    line-height: 1.1;
+}
+main section:not(.held){
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 5vw, 4rem);
+}
+.programma li{
+    display: flex;
+    border-bottom: 1px solid var(--lijn);
+}
+.programma time{
+    color: var(--accent);
+    min-width: 4rem;
+}
+.programma strong{
+    font-weight: bold;
+}
+.programma span{
+    color: var(--gedempt);
+    margin-left: auto;
+    text-align: right;
+}
+footer{
+    color: var(--gedempt);
+    font-size: 0.875rem;
+    text-align: center;
+}
+@media (min-width: 50rem) {
+    nav ul{
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+@media (min-width: 75rem) {
+    header{
+        flex-direction: row;
+        padding: 1.5rem 3rem;
+    }
+    .logo{
+        margin-right: auto;
+    }
+    nav{
+        width: auto;
+    }
+}

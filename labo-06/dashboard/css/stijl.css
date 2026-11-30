@@ -2,9 +2,92 @@
 
 /* === tokens === */
 :root {
-
+    --papier:#f3f1ec;
+    --titel:#1f2933;
+    --grafiek:#2c6e8f;
+    --omzet:#c8742e;
+    --bezoekers:#3b7a2a;
+    --agenda:#6b4fa3;
+    --taken:#b2323a;
+    --weer:#e0b43a;
+    --wit:#ffffff;
+}
+body{
+    background-color: var(--papier);
+    font-family: Verdana, sans-serif;
+    line-height: 1.4;
+}
+.dashboard{
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+}
+.tegel{
+    padding: 1rem;
+    border-radius: 0.5rem;
+    min-height: 6rem;
+    color: var(--wit);
+    font-weight: bold;
+}
+.titel{
+    background-color: var(--titel);
+    font-size: 1.5rem;
+    
+}
+.omzet{
+    background-color: var(--omzet);
+}
+.grafiek{
+    background-color: var(--grafiek);
+}
+.bezoekers{
+    background-color: var(--bezoekers);
+}
+.agenda{
+    background-color: var(--agenda);
+}
+.taken{
+    background-color: var(--taken);
 }
 
-/* === base: narrow screens first === */
+.weer{
+    background-color: var(--weer);
+    color: var(--titel);
+}
 
-/* === media queries: below the base rules === */
+@media (min-width: 50rem) {
+    .dashboard {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .titel, .grafiek, .weer{
+        grid-column: 1 / -1;
+    }
+}
+@media (min-width: 75rem) {
+    .dashboard {
+        grid-template-columns: repeat(4,1fr);
+        grid-template-rows: auto 1fr 1fr;
+        min-height: 100svh;
+    }
+    .omzet{
+        grid-column: 3;
+        grid-row: 2;
+    }
+    .bezoekers{
+        grid-column: 3;
+        grid-row: 3;
+    }
+    .agenda{
+        grid-column: 4;
+        grid-row: 2;
+    }
+    .taken{
+        grid-column: 4;
+        grid-row: 3;
+    }
+    .grafiek{
+        grid-column: 1 / 3;
+        grid-row: 2 / 4;
+    }
+}
+
