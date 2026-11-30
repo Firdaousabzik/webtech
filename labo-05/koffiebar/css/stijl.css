@@ -2,7 +2,145 @@
 
 /* === tokens === */
 :root {
-
+    --papier:#f4efe6;
+    --kaart:#ffffff;
+    --inkt:#2b2b2b;
+    --gedempt:#6b6b6b;
+    --balk:#2f241d;
+    --accent:#c8742e;
+    --rand:#ddd5c8;
 }
-
+body{
+    background-color: var(--papier);
+    color: var(--inkt);
+    font-family: Verdana;
+    line-height: 1.6;
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    grid-template-areas: 
+    "header header"
+    "aside main"
+    "footer footer";
+}
+header{
+    grid-area: header;
+    background-color: var(--balk);
+    color: var(--papier);
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
+    padding: 0 2rem;
+}
+.logo{
+    color: var(--accent);
+    font-family: Georgia;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: auto;
+}
+nav ul{
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+nav a{
+    color: var(--papier);
+    text-decoration: none;
+}
+nav a.actief{
+    color: var(--accent);
+}
+nav a:hover,
+nav a:focus{
+    text-decoration: underline;
+}
+aside{
+    grid-area: aside;
+    padding: 2rem;
+    font-size: 0.875rem;
+    border-right: 1px solid var(--rand);
+}
+aside h2:not(:first-child){
+    margin-top: 1.5rem;
+}
+main{
+    grid-area: main;
+    padding: 2rem;
+}
+h1, h2{
+    font-family: Georgia;
+}
+h1{
+    font-size: 2.5rem;
+}
+.intro{
+    color: var(--gedempt);
+}
+.kaarten{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+}
+.kaart{
+    background-color: var(--kaart);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+.kaart img{
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+.kaart h2{
+    font-size: 1.5rem;
+}
+.kaart:has(img){
+    padding: 0;
+}
+.kaart:has(img) .tekst{
+    padding: 1.5rem;
+}
+.kaart:not(:has(img)){
+    border-top: 0.5rem solid var(--accent);
+}
+.tekst{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.prijs{
+    margin-top: auto;
+    color: var(--accent);
+    font-weight: bold;
+}
+.badge{
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: var(--accent);
+    color: var(--kaart);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+}
+footer{
+    grid-area: footer;
+    background-color: var(--balk);
+    color: var(--papier);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.875rem;
+}
 /* === your rules === */

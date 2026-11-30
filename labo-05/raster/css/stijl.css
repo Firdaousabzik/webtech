@@ -2,7 +2,66 @@
 
 /* === tokens === */
 :root {
+    --rood: #e9493f;
+    --geel: #edd24a;
+    --navy: #072f55;
+    --donkergroen: #52a51a;
+    --roos: #efaad9;
+    --groen: #a5f129;
+    --beige: #ebc47a;
+    --oranje: #e8882c;
 
 }
+.raster{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    height: 100vh;
+    gap: 1rem;
+    padding: 1rem;
+    grid-template-areas:
+        "a . . b"
+        "c d e f"
+        "g . . h";
+}
+.vlak{
+    color:white;
+    font-family: Arial;
+    font-size: 1.5rem;
+    text-align: right;
+    padding-top: 0.5rem;
+    padding-right: 0.75rem;
+}
+.a{
+    background-color: var(--rood);
+    grid-area: a;
+}
+.b{
+    background-color: var(--geel);
+    grid-area: b;
+}
+.c{
+     background-color: var(--navy);
+     grid-area: c;
+}
+.d{
+     background-color: var(--donkergroen);
+     grid-area: d;
+}
+.e{
+     background-color: var(--roos);
+     grid-area: e;
+}
+.f{
+    background-color: var(--groen);
+    grid-area: f;
+}
+.g{
+    background-color: var(--beige);
+    grid-area: g;
+}
+.h{
+    background-color: var(--oranje);
+    grid-area: h;
+}
 
-/* === your rules === */
