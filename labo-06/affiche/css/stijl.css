@@ -2,9 +2,110 @@
 
 /* === tokens === */
 :root {
+    --donker:#1d1d1b;
+    --blauw:#2554ab;
+    --papier:#fff8ee;
+    --geel:#ffc83d;
+    --wit:#ffffff;
+    --rood:#d6341c;
+    --sticker-maat: clamp(4rem, 14vw, 7rem);
+}
+body{
+    background-color: var(--donker);
+}
+.affiche{
+    background-color: var(--blauw);
+    color: var(--papier);
+    width: min(28rem, 100% - 2rem);
+    aspect-ratio: 3 / 4;
+    margin: 2rem auto;
+    padding: clamp(1.5rem, 6vw, 3rem);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+h1{
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    line-height: 1.05;
+}
+.ondertitel{
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.sticker{
+    position: absolute;
+    width: var(--sticker-maat);
+    height: var(--sticker-maat);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+    text-align: center;
 
 }
-
-/* === base: narrow screens first === */
+.prijs{
+    background-color: var(--geel);
+    color: var(--donker);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    top: 2.5rem;
+    left: 2.5rem;
+    z-index: 2;
+}
+.datum{
+    background-color: var(--wit);
+    color: var(--donker);
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+}
+.uitverkocht{
+    background-color: var(--rood);
+    border-radius: 50%;
+    top: 5.5rem;
+    left: 5.5rem;
+    z-index: 4;
+}
+.logo{
+    background-color: var(--donker);
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    top: 4rem;
+    left: 4rem;
+    z-index: 3;
+}
 
 /* === media queries: below the base rules === */
+@media (min-width: 50rem){
+    .logo{
+        top: auto;
+        left: auto;
+        bottom: 6rem;
+        right: 6rem;
+    }
+    .uitverkocht{
+        top: auto;
+        left: auto;
+        bottom: 3rem;
+        right: 3rem;
+    }
+}
+@media (min-width: 62.5rem){
+    .prijs{
+        top: 2rem;
+        left: auto;
+        right: 2rem;
+    }
+    .logo{
+        left: 2rem;
+        right: auto;
+        bottom: 2rem;
+    }
+    .uitverkocht{
+        right: 2rem;
+        bottom: 2rem;
+    }
+}

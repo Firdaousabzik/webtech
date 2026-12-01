@@ -42,17 +42,27 @@ Er zijn twee breekpunten nodig omdat we drie verschillende layouts hebben. Op ee
 ## 4. Tribune
 
 - Waarom hoef je in de query geen `grid-row` te schrijven?
+
+CSS Grid plaatst de elementen automatisch op de volgende beschikbare rij wanneer ze niet meer op dezelfde rij passen. Omdat de kolommen van de opeenvolgende elementen overlappen, ontstaat automatisch de trapvorm.
+
 - Zou je deze tribune ook met `repeat(auto-fit, minmax())` kunnen bouwen? Waarom wel of niet?
+
+Nietmet die functie alleen. auto-fit past het aantal kolommen automatisch aan de beschikbare ruimte aan. Voor deze tribune hebben we precies tien kolommen nodig en moet iedere rij op een specifieke gridlijn beginnen.
 
 ## 5. Affiche
 
 - Waarom zou `width: 28rem` op een telefoon een horizontale schuifbalk geven, en hoe vind je zo'n saboteur met DevTools?
+
+Bij een basislettergrootte van 16px is 28rem gelijk aan 448px. Op een telefoon van bijvoorbeeld 320px is de affiche van dan breder dan het scherm. Met DevToels kan je het element inspecteren en zijn breedte controleren.
+
 - Wat doet `top: auto` in de query, en wat gebeurt er als je het weglaat?
+
+top:auto heft de vorige positionering vanaf de bovenkant op. Zonder deze reset blijft de oorspronkelijke top actief, waardoor de sticker niet correct naar de onderkant verhuist.
 
 ## Thuis: B6.1 (met AI of zonder AI)
 
 Welke route koos je? Bij de AI-route: prompt en onbewerkte output staan in `site/review/`, en dit corrigeerde ik (met verwijzing naar de sectie of het foutnummer):
 
-1. 
-2. 
-3. 
+1. Vermengde strategieën: Ik heb scroll-padding-top verplaatst naar de media query van 62.5rem, omdat de header alleen op brede schermen sticky is.
+2. Dubbele CSS-regels: ik heb de overbodige regel .kaart:has(img) uit de media query verwijderd, omdat deze al in de basisregels staat.
+3. Afbeeldingen zonder leverlogica: ik heb loading="lazy" toegevoegd aan afbeeldingen die onder de vouw verschijnen. Afbeeldingen die onmiddelijk zichtbaar zijn, worden normaal geladen
