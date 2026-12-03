@@ -2,9 +2,145 @@
 
 /* === tokens for look A: colours, fonts, radius, type scale, spacing scale === */
 :root {
-
+    --font-heading: Georgia, serif;
+    --font-body: Verdana, sans-serif;
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+    --color-surface: hsl(40 30% 96%);
+    --color-ink:hsl(220 20% 15%);
+    --color-muted:hsl(220 10% 42%);
+    --color-accent:hsl(160 50% 30%);
+    --color-line:hsl(40 15% 82%);
+    --color-transparent: hsl(0 0% 0% / 0);
+    --radius: 0;
+    --intro-width: 44rem;
+    --column-min: 14rem;
 }
 
-/* === base === */
+body{
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-m);
+    line-height: 1.5;
+}
+.kop{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-m) var(--space-l);
+    border-bottom: 1px solid var(--color-line);
+}
+.naam{
+    font-family: var(--font-heading);
+    font-size: var(--text-l);
+    font-weight: bold;
+}
+nav ul{
+    display: flex;
+    gap: var(--space-m);
+    list-style: none;
+}
+nav a{
+    color: var(--color-ink);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid var(--color-transparent);
+}
+nav a:hover,
+nav a:focus{
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+.intro{
+    max-width: var(--intro-width);
+    padding: var(--space-xl) var(--space-l);
+}
+.bovenkop{
+    font-size: var(--text-s);
+    color: var(--color-accent);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-s);
+}
+h1{
+    font-family: var(--font-heading);
+    font-size: var(--text-xxl);
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: var(--space-m);
+}
+.lead{
+    font-size: var(--text-l);
+    color: var(--color-muted);
+    margin-bottom: var(--space-l);
+}
+.knop{
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    font-weight: bold;
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    text-decoration: none;
+}
+.knop:hover,
+.knop:focus{
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+}
+.diensten{
+    padding-inline: var(--space-l);
+    padding-bottom: var(--space-xl);
+}
+h2{
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: bold;
+    margin-bottom: var(--space-m);
+}
+.kaarten{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--column-min), 1fr));
+    gap: var(--space-m);
+    list-style: none;
+    padding: 0;
+}
+.kaart{
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    padding: var(--space-m);
+    display: flex;
+    flex-direction: column;
+}
+h3{
+    font-family: var(--font-heading);
+    font-size: var(--text-l);
+    font-weight: bold;
+    margin-bottom: var(--space-s);
 
-/* === header, intro, cards, footer: every colour via var(), nothing hard-coded === */
+}
+.kaart p{
+    color: var(--color-muted);
+}
+.kaart .prijs{
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-top: auto;
+}
+footer{
+    border-top: 1px solid var(--color-line);
+    padding: var(--space-m) var(--space-l);
+    color: var(--color-muted);
+    font-size: var(--text-s);
+}

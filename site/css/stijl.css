@@ -1,14 +1,84 @@
-:root {
-    --achtergrond: #f5f5f5;
-    --tekst: #333333;
-    --hoofdkleur: #2c3e50;
-    --accent: #f1c40f;
-    --lettertype: Arial, sans-serif;
-    --basismaat: 1rem;
-    --ruimte: clamp(1rem, 3vw, 1.5rem);
-    --kaart: #ffffff;
-    --headerhoogte: 7rem;
+
+
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-normal.woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
 }
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+:root {
+    color-scheme: light dark;
+    --font-heading: "Fraunces", Georgia, serif;
+    --font-body: "Atkinson Hyperlegible", Arial, sans-serif;
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+    --title-h1: clamp(var(--text-xl), 4vw, var(--text-xxxl));
+    --title-h2: clamp(var(--text-l), 3vw, var(--text-xxl));
+    --title-h3: clamp(var(--text-m), 2vw, var(--text-xl));
+    --space-zero: 0;
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+    --space-fluid: clamp(var(--space-m), 3vw, 1.5rem);
+    --color-surface: hsl(30 30% 96%);
+    --color-ink: hsl(315 10% 15%);
+    --color-muted: hsl(320 5% 38%);
+    --color-accent: hsl(341 61% 28%);
+    --color-line: hsl(339 16% 82%);
+    --color-card: hsl(0 0% 100%);
+    --color-shadow: hsl(0 0% 0% / 0.1);
+    --radius: 0.75rem;
+    --radius-badge: 1rem;
+    --content-width: 60rem;
+    --column-min: 16rem;
+    --header-height: 7rem;
+    --border-card: 0.5rem;
+    --shadow-card: 0 var(--space-xs) var(--space-sm)
+        var(--color-shadow);
+}
+
+
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-surface: hsl(312 10% 10%);
+        --color-ink: hsl(338 30% 95%);
+        --color-muted: hsl(328 12% 75%);
+        --color-accent: hsl(340 76% 78%);
+        --color-line: hsl(328 12% 35%);
+        --color-card: hsl(312 10% 15%);
+        --color-shadow: hsl(0 0% 0% / 0.35);
+    }
+}
+
+
 
 html {
     box-sizing: border-box;
@@ -18,15 +88,13 @@ html {
     box-sizing: inherit;
 }
 
-/* Eenvoudige plattegrond zonder zijbalk,
-   omdat de website weinig inhoud bevat. */
-
 body {
-    background-color: var(--achtergrond);
-    color: var(--tekst);
-    font-family: var(--lettertype);
-    font-size: var(--basismaat);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-m);
     line-height: 1.6;
+
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
@@ -34,93 +102,106 @@ body {
         "header"
         "main"
         "footer";
+
     min-height: 100svh;
-    margin: 0;
+    margin: var(--space-zero);
 }
 
-/* Header en navigatie */
 
 header {
     grid-area: header;
-    background-color: var(--hoofdkleur);
-    color: white;
-    padding: var(--ruimte);
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    padding: var(--space-fluid);
     text-align: center;
 }
 
 header h1 {
-    margin: 0;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin: var(--space-zero);
+    font-family: var(--font-heading);
+    font-size: var(--title-h1);
 }
 
 nav ul {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--space-sm);
     list-style: none;
-    padding: 0;
+    padding: var(--space-zero);
 }
 
 nav a {
-    color: white;
+    color: var(--color-surface);
     text-decoration: none;
     font-weight: bold;
 }
 
 nav a:focus-visible {
-    color: var(--accent);
+    color: var(--color-surface);
     text-decoration: underline;
 }
 
-/* Hoofdinhoud */
+
 
 main {
     grid-area: main;
-    max-width: 60rem;
+    max-width: var(--content-width);
     width: 100%;
-    margin: 0 auto;
-    padding: var(--ruimte);
+    margin: var(--space-zero) auto;
+    padding: var(--space-fluid);
     min-width: 0;
 }
 
 main h2 {
-    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-family: var(--font-heading);
+    font-size: var(--title-h2);
 }
 
 main h3 {
-    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-family: var(--font-heading);
+    font-size: var(--title-h3);
 }
 
 main a {
-    color: var(--hoofdkleur);
+    color: var(--color-accent);
 }
 
 main a:focus-visible {
-    color: #b45309;
+    color: var(--color-ink);
+    text-decoration: underline;
 }
 
-/* Zelforganiserend kaartenraster */
+
 
 .kaarten {
     display: grid;
     grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--ruimte);
-    margin-top: var(--ruimte);
+        repeat(auto-fit,
+            minmax(min(100%, var(--column-min)), 1fr));
+    gap: var(--space-fluid);
+    margin-top: var(--space-fluid);
 }
 
 .kaart {
-    background-color: var(--kaart);
-    padding: var(--ruimte);
-    border-radius: 0.75rem;
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    background-color: var(--color-card);
+    padding: var(--space-fluid);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-line);
+
     position: relative;
     overflow: hidden;
+
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
+
+.kaart p {
+    color: var(--color-muted);
+}
+
 
 img {
     max-width: 100%;
@@ -135,84 +216,101 @@ img {
 }
 
 .kaart:has(img) {
-    padding: 0;
+    padding: var(--space-zero);
 }
 
 .kaart:has(img) .kaarttekst {
-    padding: var(--ruimte);
+    padding: var(--space-fluid);
 }
 
 .kaart:not(:has(img)) {
-    border-top: 0.5rem solid var(--accent);
+    border-top: var(--border-card) solid var(--color-accent);
 }
+
+
 
 .badge {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    background-color: var(--accent);
-    color: var(--tekst);
-    padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
-    font-size: 0.75rem;
+    top: var(--space-sm);
+    right: var(--space-sm);
+
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-badge);
+    font-size: var(--text-s);
     text-transform: uppercase;
     font-weight: bold;
 }
 
-/* Footer */
+
 
 footer {
     grid-area: footer;
-    background-color: var(--hoofdkleur);
-    color: white;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
     text-align: center;
-    padding: 1rem;
+    padding: var(--space-m);
+    font-size: var(--text-s);
 }
 
 footer a {
-    color: var(--accent);
+    color: var(--color-surface);
+    text-decoration: underline;
 }
 
-/* Hover alleen op geschikte apparaten */
+footer a:focus-visible {
+    outline: 2px solid var(--color-surface);
+}
+
+
 
 @media (hover: hover) {
     nav a:hover {
-        color: var(--accent);
+        color: var(--color-surface);
         text-decoration: underline;
     }
 
     main a:hover {
-        color: #b45309;
+        color: var(--color-ink);
+        text-decoration: underline;
+    }
+
+    footer a:hover {
+        text-decoration: none;
     }
 }
 
-/* Middelgrote schermen */
+
 
 @media (min-width: 37.5rem) {
     nav ul {
         flex-direction: row;
         justify-content: center;
         flex-wrap: wrap;
-        gap: var(--ruimte);
+        gap: var(--space-fluid);
     }
 }
 
-/* Brede schermen */
+
 
 @media (min-width: 62.5rem) {
-    html{
-        scroll-padding-top: var(--headerhoogte);
+    html {
+        scroll-padding-top: var(--header-height);
     }
+
     header {
         position: sticky;
-        top: 0;
+        top: var(--space-zero);
         z-index: 2;
     }
 
-    .kaart {
-        padding: 2rem;
+    .kaart:not(:has(img)) {
+        padding: var(--space-l);
     }
+
     .kaart:has(img) .kaarttekst {
-        padding: 2rem;
+        padding: var(--space-l);
     }
 }

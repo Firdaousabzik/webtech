@@ -4,7 +4,137 @@
 
 /* === tokens: type scale, spacing scale, colour roles (7.4, 7.5, 7.7) === */
 :root {
+    --font-heading: "Fraunces", Georgia, serif;
+    --font-body: "Atkinson", Verdana, sans-serif;
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+    --color-surface:hsl(40 30% 97%);
+    --color-ink:hsl(230 25% 15%);
+    --color-muted:hsl(230 10% 42%);
+    --color-accent:hsl(15 70% 42%);
+    --color-line:hsl(230 15% 85%);
+    --measure: 65ch;
+    --quote-border: 0.25rem;
 
+}
+body{
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-m);
+    line-height: 1.5;
+}
+article{
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-m);
+}
+.bovenkop{
+    font-size: var(--text-s);
+    color: var(--color-accent);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-s);
+}
+h1{
+    font-family: var(--font-heading);
+    font-size: var(--text-xxxl);
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: var(--space-m);
+}
+.intro{
+    font-family: var(--font-heading);
+    font-size: var(--text-l);
+    line-height: 1.4;
+    margin-bottom: var(--space-m);
+}
+.meta{
+    font-size: var(--text-s);
+    color: var(--color-muted);
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: var(--space-xl);
+}
+h2{
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-s);
+}
+h3{
+    font-family: var(--font-heading);
+    font-size: var(--text-l);
+    line-height: 1.3;
+    margin-top: var(--space-l);
+    margin-bottom: var(--space-xs);
+}
+article > p{
+    margin-bottom: var(--space-m);
+}
+blockquote{
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: var(--text-l);
+    line-height: 1.4;
+    border-left: var(--quote-border) solid var(--color-accent);
+    padding-left: var(--space-m);
+    margin-top: var(--space-l);
+    margin-bottom: var(--space-l);
+}
+blockquote footer{
+    font-family: var(--font-body);
+    font-size: var(--text-s);
+    font-style: normal;
+    color: var(--color-muted);
+}
+.bron{
+    font-size: var(--text-s);
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-line);
+    padding-top: var(--space-m);
+    margin-top: var(--space-xl);
+}
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-normal.woff2");
+    font-weight: 100 900;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-italic.woff2");
+    font-weight: 100 900;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Atkinson";
+    src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Atkinson";
+    src: url("../fonts/atkinson-hyperlegible-latin-400-italic.woff2");
+    font-weight: 400;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Atkinson";
+    src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2");
+    font-weight: 700;
+    font-style: normal;
 }
 
 /* === base === */
